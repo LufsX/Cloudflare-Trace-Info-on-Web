@@ -1,15 +1,170 @@
 {
   "name": "cloudflare-trace-info-on-web",
-  "version": "0.0.5",
-  "description": "自定义的在 HTML 中插入 Cloudflare 的网关跟踪信息 Customize inserting Cloudflare's gateway tracking information into HTML",
-  "main": "cftiwo.min.js",
+  "version": "1.0.0",
+  "description": "Universal, zero-dependency package to fetch, format, and display Cloudflare /cdn-cgi/trace info across React, Vue, Svelte, Solid, Web Components, and Vanilla HTML",
+  "type": "module",
+  "sideEffects": [
+    "./dist/register.js",
+    "./dist/register.cjs"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./cftiwo.min.js",
+  "jsdelivr": "./cftiwo.min.js",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./iata": {
+      "import": {
+        "types": "./dist/iata.d.ts",
+        "default": "./dist/iata.js"
+      },
+      "require": {
+        "types": "./dist/iata.d.cts",
+        "default": "./dist/iata.cjs"
+      }
+    },
+    "./element": {
+      "import": {
+        "types": "./dist/element.d.ts",
+        "default": "./dist/element.js"
+      },
+      "require": {
+        "types": "./dist/element.d.cts",
+        "default": "./dist/element.cjs"
+      }
+    },
+    "./register": {
+      "import": {
+        "types": "./dist/register.d.ts",
+        "default": "./dist/register.js"
+      },
+      "require": {
+        "types": "./dist/register.d.cts",
+        "default": "./dist/register.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./vue": {
+      "import": {
+        "types": "./dist/vue.d.ts",
+        "default": "./dist/vue.js"
+      },
+      "require": {
+        "types": "./dist/vue.d.cts",
+        "default": "./dist/vue.cjs"
+      }
+    },
+    "./svelte": {
+      "import": {
+        "types": "./dist/svelte.d.ts",
+        "default": "./dist/svelte.js"
+      },
+      "require": {
+        "types": "./dist/svelte.d.cts",
+        "default": "./dist/svelte.cjs"
+      }
+    },
+    "./solid": {
+      "import": {
+        "types": "./dist/solid.d.ts",
+        "default": "./dist/solid.js"
+      },
+      "require": {
+        "types": "./dist/solid.d.cts",
+        "default": "./dist/solid.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "cftiw.js",
+    "cftiw.min.js",
+    "cftiwo.js",
+    "cftiwo.min.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "pnpm run clean && tsup && node scripts/sync-cdn.mjs",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm run typecheck && pnpm run test && pnpm run build"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "vue": ">=3.2.0",
+    "solid-js": ">=1.6.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    },
+    "solid-js": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "jsdom": "^26.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "solid-js": "^1.9.5",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1",
+    "vue": "^3.5.13"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/LufsX/Cloudflare-Trace-Info-on-Web.git"
   },
   "keywords": [
     "cloudflare",
-    "trace-info"
+    "trace-info",
+    "cloudflare-trace",
+    "cdn-cgi-trace",
+    "iata",
+    "colo",
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "web-component",
+    "custom-element",
+    "astro",
+    "nextjs",
+    "nuxt"
   ],
   "author": "LufsX",
   "license": "MIT",
